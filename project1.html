@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Shopping Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .liked {
+        color: #ef4444; 
+        transition: color 0.2s ease-in-out;
+      }
+      .card-body .card {
+          border-radius: 0.75rem;
+          overflow: hidden;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          width: 100%; 
+          max-width: 20rem;
+      }
+      .list-products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        justify-items: center;
+      }
+      .card-body {
+          padding: 1rem;
+      }
+      
+      i {
+        font-size: 35px;
+        cursor: pointer;
+        margin: 0 10px;
+        color: black;
+        transition: color 0.15s ease-in-out;
+      }
+
+      .fa-trash-alt {
+        color: #de6b5c !important; 
+      }
+      
+      .card { 
+        padding: 5%; 
+      }
+      
+      .quantity {
+        font-size: 25px;
+      }
+      
+      .total-price span {
+        font-size: 30px;
+      }
+
+    </style>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <header>
+      <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+          <a class="text-2xl font-bold text-gray-800" href="#">Shopping Cart</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container mx-auto p-4 md:p-8 flex flex-col items-center">
+      <section class="shopping-card-container space-y-8 bg-gray-200 rounded-xl px-8 py-10 my-12 w-full max-w-5xl">
+        <div class="total-price bg-white p-6 rounded-xl shadow-lg flex justify-between items-center font-inter border-b-4 border-red-500 w-full">
+          <span class="text-gray-700"> Total Price: </span>
+          <span class="total font-extrabold text-red-600"> $0.00 </span>
+        </div>
+
+        <div class="list-products" id="product-container">
+          <div class="card-body" data-price="100">
+            <div class="card bg-white">
+              <img
+                src="https://placehold.co/300x150/ef4444/ffffff?text=Baskets"
+                class="w-full h-36 object-cover"
+                alt="baskets"
+              />
+              <div class="p-4 space-y-3 flex flex-col items-center">
+                <h5 class="text-xl font-bold">Baskets</h5>
+                <p class="text-gray-600 text-sm">Lightweight running shoes.</p>
+                <h4 class="unit-price text-lg font-semibold text-gray-800">100 $</h4>
+                
+                <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-minus-circle hover:text-red-600" data-action="decrement"></i>
+                        <span class="quantity font-bold" data-quantity="1">1</span>
+                        <i class="fas fa-plus-circle hover:text-green-600" data-action="increment"></i>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-trash-alt hover:opacity-75" data-action="delete"></i>
+                        <i class="fas fa-heart hover:text-red-400" data-action="like"></i>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-body" data-price="20">
+            <div class="card bg-white">
+              <img 
+                src="https://placehold.co/300x150/22c55e/ffffff?text=Socks"
+                class="w-full h-36 object-cover" 
+                alt="socks" 
+              />
+              <div class="p-4 space-y-3 flex flex-col items-center">
+                <h5 class="text-xl font-bold">Socks</h5>
+                <p class="text-gray-600 text-sm">Comfy athletic socks.</p>
+                <h4 class="unit-price text-lg font-semibold text-gray-800">20 $</h4>
+                
+                <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-minus-circle hover:text-red-600" data-action="decrement"></i>
+                        <span class="quantity font-bold" data-quantity="2">2</span>
+                        <i class="fas fa-plus-circle hover:text-green-600" data-action="increment"></i>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-trash-alt hover:opacity-75" data-action="delete"></i>
+                        <i class="fas fa-heart hover:text-red-400" data-action="like"></i>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-body" data-price="50">
+            <div class="card bg-white">
+              <img 
+                src="https://placehold.co/300x150/3b82f6/ffffff?text=Bag" 
+                class="w-full h-36 object-cover" 
+                alt="bag" 
+              />
+              <div class="p-4 space-y-3 flex flex-col items-center">
+                <h5 class="text-xl font-bold">Bag</h5>
+                <p class="text-gray-600 text-sm">Versatile messenger bag.</p>
+                <h4 class="unit-price text-lg font-semibold text-gray-800">50 $</h4>
+                
+                <div class="flex items-center justify-between pt-2">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-minus-circle hover:text-red-600" data-action="decrement"></i>
+                        <span class="quantity font-bold" data-quantity="1">1</span>
+                        <i class="fas fa-plus-circle hover:text-green-600" data-action="increment"></i>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-trash-alt hover:opacity-75" data-action="delete"></i>
+                        <i class="fas fa-heart hover:text-red-400" data-action="like"></i>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const productContainer = document.getElementById('product-container');
+        const totalPriceDisplay = document.querySelector('.total');
+
+        function calculateTotal() {
+          let grandTotal = 0;
+          const productCards = document.querySelectorAll('.card-body');
+
+          productCards.forEach(card => {
+            const unitPrice = parseFloat(card.getAttribute('data-price'));
+            const quantitySpan = card.querySelector('.quantity');
+            const quantity = parseInt(quantitySpan.textContent || '0');
+
+            if (!isNaN(unitPrice) && quantity >= 0) {
+              grandTotal += unitPrice * quantity;
+            }
+          });
+
+          totalPriceDisplay.textContent = `$${grandTotal.toFixed(2)}`;
+        }
+
+        productContainer.addEventListener('click', (event) => {
+          const target = event.target;
+          const action = target.getAttribute('data-action');
+          const productCard = target.closest('.card-body');
+
+          if (!productCard) return;
+
+          if (action === 'increment' || action === 'decrement') {
+            const quantitySpan = productCard.querySelector('.quantity');
+            let quantity = parseInt(quantitySpan.textContent);
+
+            if (action === 'increment') {
+              quantity += 1;
+            } else if (action === 'decrement') {
+              if (quantity > 0) {
+                quantity -= 1;
+              }
+            }
+            
+            quantitySpan.textContent = quantity;
+            quantitySpan.setAttribute('data-quantity', quantity);
+            
+            calculateTotal();
+
+          } else if (action === 'delete') {
+            productCard.remove();
+            
+            calculateTotal();
+            
+          } else if (action === 'like') {
+            target.classList.toggle('liked');
+          }
+        });
+
+        calculateTotal();
+      });
+    </script>
+  </body>
+</html>
